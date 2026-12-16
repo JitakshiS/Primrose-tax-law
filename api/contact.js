@@ -186,15 +186,8 @@ export default async function handler(req, res) {
     const province = String(body.province || '').trim().slice(0, 100);
     const targetDate = String(body.targetDate || '').trim().slice(0, 50);
 
-    // Optional file attachment (base64 from client; { filename, content, contentType, size })
-    const attachment = body.attachment && body.attachment.content && body.attachment.filename
-      ? {
-          filename: String(body.attachment.filename).slice(0, 200),
-          content: body.attachment.content, // base64 string
-          contentType: body.attachment.contentType || 'application/octet-stream',
-          size: Number(body.attachment.size || 0),
-        }
-      : null;
+    // File attachments are no longer accepted (Dec 2026): any attachment in the request is ignored.
+    const attachment = null;
 
     // Basic validation
     if (!name || !email || !message) {

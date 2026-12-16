@@ -335,15 +335,13 @@
     .ta-hero-inner {
       padding: 100px 0 120px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 64px;
       align-items: start;
     }
 
     .ta-hero-left {
-      max-width: 540px;
-      position: sticky;
-      top: 96px;
+      max-width: 720px;
     }
 
     .ta-hero-label {
@@ -1697,38 +1695,12 @@
           <h1>I implement the tax plan <span class="accent-serif">you design.</span></h1>
           <p class="ta-hero-sub">You design the tax strategy. I handle the corporate and trust reorganizations that follow, on your&nbsp;instruction. Fixed fees, quoted in one business day. Files typically complete in two to six weeks depending on&nbsp;complexity.</p>
           <div class="ta-hero-cta">
-            <p class="ta-hero-cta-note">Prefer to start with a conversation before sending a&nbsp;plan? Book a short call and we can talk it&nbsp;through.</p>
-            <a href="https://outlook.office.com/book/PrimroseTaxLaw@primrosetax.ca/?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer" class="btn btn-sage">Book a 15-min&nbsp;call</a>
+            <p class="ta-hero-cta-note">Book a short call to talk through the file, or reach me through the contact page. I respond within one business&nbsp;day.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="https://outlook.office.com/book/PrimroseTaxLaw@primrosetax.ca/?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer" class="btn btn-sage">Book a 15-min&nbsp;call</a>
+              <a href="contact.html" class="btn btn-outline-dark">Contact</a>
+            </div>
           </div>
-        </div>
-
-        <div class="ta-hero-form" id="refer">
-          <span class="ta-hero-form-label">Send Tax Plan for Quote</span>
-          <h2 class="ta-hero-form-title">Send me the tax plan.</h2>
-          <p class="ta-hero-form-sub">I respond within one business day with an implementation timeline and fixed&nbsp;fee.</p>
-          <form class="referral-form" id="referralForm" enctype="multipart/form-data">
-            <div class="form-field">
-              <label for="your-name">Your Name</label>
-              <input type="text" id="your-name" name="your-name" placeholder="Full name" required>
-            </div>
-            <div class="form-field">
-              <label for="your-email">Your Email</label>
-              <input type="email" id="your-email" name="your-email" placeholder="you@firm.ca" required>
-            </div>
-            <div class="form-field">
-              <label for="target-date">Target Completion Date</label>
-              <input type="date" id="target-date" name="target-date">
-            </div>
-            <div class="form-field">
-              <label for="tax-plan">Anonymized Tax Plan <span style="font-weight: 400; color: rgba(28,28,28,0.45); font-size: 11px; margin-left: 6px;">(PDF or DOCX, optional)</span></label>
-              <input type="file" id="tax-plan" name="tax-plan" accept=".pdf,.doc,.docx" style="font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 12px 14px; border: 1px solid rgba(28,28,28,0.12); border-radius: 8px; background: #FAFAF8; width: 100%;">
-            </div>
-            <div class="form-field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about the file at a high level. Please do not include confidential client details."></textarea>
-            </div>
-            <button type="submit" class="btn btn-sage">Submit Referral &#8599;&#65038;</button>
-          </form>
         </div>
       </div>
     </div>
@@ -1921,7 +1893,7 @@
         <div class="process-step">
           <div class="process-step-num">01</div>
           <div class="process-step-title">Send Tax Plan</div>
-          <div class="process-step-desc">Send me the anonymized tax plan through the form or by email.</div>
+          <div class="process-step-desc">Send me the anonymized tax plan by email.</div>
         </div>
         <div class="process-step">
           <div class="process-step-num">02</div>
@@ -2011,7 +1983,7 @@
         </div>
         <div class="tp-faq-item">
           <div class="tp-faq-q">How do I refer a&nbsp;client?</div>
-          <div class="tp-faq-a">Send me an anonymized tax plan through my <a href="#refer">online form</a>, email hello@primrosetax.ca, or call +1 (343) 300-3479. I respond within one business&nbsp;day.</div>
+          <div class="tp-faq-a">Email an anonymized tax plan to hello@primrosetax.ca, or call +1 (343) 300-3479. I respond within one business&nbsp;day.</div>
         </div>
       </div>
     </div>
@@ -2049,7 +2021,6 @@
           <a href="mailto:hello@primrosetax.ca">hello@primrosetax.ca</a>
           <a href="tel:+13433003479">+1 (343) 300-3479</a>
           <a href="https://www.linkedin.com/in/primrosewatson/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="#refer">Send Tax Plan for Quote</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -2104,72 +2075,6 @@
         el.classList.add('visible');
       });
     }
-
-    // ---- REFERRAL FORM ----
-    // Helper: read a File as base64 (without the data:...;base64, prefix)
-    function readFileAsBase64(file) {
-      return new Promise(function(resolve, reject) {
-        var reader = new FileReader();
-        reader.onload = function() {
-          var result = reader.result || '';
-          var commaIdx = String(result).indexOf(',');
-          resolve(commaIdx >= 0 ? String(result).slice(commaIdx + 1) : String(result));
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById('referralForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = 'Submitting...';
-      btn.disabled = true;
-
-      try {
-        // Read optional file attachment
-        var fileInput = document.getElementById('tax-plan');
-        var file = fileInput && fileInput.files && fileInput.files[0];
-        var attachment = null;
-        if (file) {
-          if (file.size > 8 * 1024 * 1024) {
-            throw new Error('File is too large (max 8 MB).');
-          }
-          var base64 = await readFileAsBase64(file);
-          attachment = { filename: file.name, content: base64, contentType: file.type, size: file.size };
-        }
-
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: document.getElementById('your-name').value,
-            email: document.getElementById('your-email').value,
-            firm: document.getElementById('your-firm') ? document.getElementById('your-firm').value : '',
-            province: document.getElementById('province') ? document.getElementById('province').value : '',
-            targetDate: document.getElementById('target-date') ? document.getElementById('target-date').value : '',
-            subject: 'Referral from Tax Planner',
-            source: 'Tax Planner Referral Form',
-            message: document.getElementById('message').value,
-            attachment: attachment
-          })
-        });
-
-        if (res.ok) {
-          btn.innerHTML = 'Referral Submitted &#10003;';
-          btn.style.background = '#4A6B5D';
-          this.reset();
-          setTimeout(function() { btn.innerHTML = originalText; btn.disabled = false; btn.style.background = ''; }, 4000);
-        } else {
-          throw new Error('Submission failed');
-        }
-      } catch (err) {
-        btn.innerHTML = (err && err.message && err.message.indexOf('too large') >= 0) ? 'File too large (max 8 MB)' : 'Error — please try again';
-        btn.style.background = '#8C3A3A';
-        setTimeout(function() { btn.innerHTML = originalText; btn.disabled = false; btn.style.background = ''; }, 3500);
-      }
-    });
 
     // ---- SMOOTH SCROLL FOR ANCHOR LINKS ----
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
